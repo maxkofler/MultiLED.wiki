@@ -11,41 +11,41 @@ Ein Testprogramm kann im Ordner 'examples' oder in der Arduino IDE unter Datei -
 ```c++
 #include <MultiLED.h>
 
-//The ammount of leds on the strip
+//Die Anzahl der LEDs am Streifen
 #define ledC 30
 
-//Define a RGB array for the LEDs
+//Erstellen eines RGB-Arrays für die LEDs
 RGB leds[ledC];
 
-//Create a pointer to our object
+//Erstellen eines Zeigers auf das Objekt
 MultiLED *multiLed;
 
 void setup() 
 {
-  //Initializing PORT B (will later be included into the multiled library!)
+  //Port B als Ausgang festlegen (will later be included into the multiled library!)
   DDRB = 0xFF;
 
-  //Initialize the library
+  //Die Bibliothek initialisieren
   multiLed = new MultiLED(MULTILED_PORTB);
   
-  //Commit the library how many strips there will be and what's the max count of leds on a strip
+  //Der Bibliothek sagen wie viele Streifen aingebunden werden und wie viele LEDs pro Streifen maximal vorhanden sind
   multiLed->addStrips(1, ledC);
 
-  //Add the RGB array to the library
+  //Das RGB-Array der Bibliothek übergeben
   multiLed->addRGBArray(0, ledC, leds);
 
-  //Set all leds to red (1, 0, 0) format: R, G, B
+  //Alle LEDs auf Rot setzen: 10, 0, 0 (Format: R, G, B)
   for (int i = 0; i < ledC; i++){
     leds[i] = {10, 0, 0};
   }
 
-  //Remove interrupts (will later be included into the library!)
+  //Interrupts ausschalten (will later be included into the library!)
   noInterrupts();
 
-  //Now write the values to the strip
+  //Die Daten an alle Streifen schreiben
   multiLed->show();
 
-  //reenable interrupts
+  //Interrupts wieder aktivieren
   interrupts();
 }
 
