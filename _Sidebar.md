@@ -1,5 +1,5 @@
 ### [Deutsch](https://github.com/maxkofler/MultiLED/wiki/Home-DE)
-* Installation
+* [Installation](https://github.com/maxkofler/MultiLED/wiki/Installation-DE)
 * Einsatz
 ### [English](https://github.com/maxkofler/MultiLED/wiki/Home-EN)
 * Usage
