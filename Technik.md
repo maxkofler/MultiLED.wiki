@@ -16,6 +16,7 @@ Jedoch kommt damit auch große Limitationen einher:
 * Der Code für die Übertragung der Daten **muss** in Assembler geschrieben werden, was die ganze Sache kompliziert, aber auch schnell macht
 * Umso länger der Streifen wird, desto länger dauert die Übertragung
 * Man muss, sofern man mehrere Streifen ansteuern will, alle nacheinander aktualisieren\
+
 ### Das Grundprinzip
 Würde man Streifen auf einem Port gruppieren, so könnte man mehrere Streifen gleichzeitig ansteuern.\
 Jedoch müsste man dafür einiges an Verarbeitung für Daten machen, denn jedes Bit der Übertragung wird in 3 Phasen aufgeteilt:
@@ -23,4 +24,7 @@ Jedoch müsste man dafür einiges an Verarbeitung für Daten machen, denn jedes 
 2. Bei 1 HIGH, bei 0 schon LOW
 3. Bei 1 und 0 immer LOW
 
-Für mehr Informationen hier das [Datenblatt](https://www.digikey.com/en/datasheets/parallaxinc/parallax-inc-28085-ws2812b-rgb-led-datasheet)
+Für mehr Informationen hier das [Datenblatt](https://www.digikey.com/en/datasheets/parallaxinc/parallax-inc-28085-ws2812b-rgb-led-datasheet).
+
+### Ausführung
+Wenn man also nun immer den 2. Schritt für alle Streifen in einem Byte-Array zusammenfassen würde, könnte man dieses Problem lösen und somit mehrere Streifen gleichzeitig ansteuern. Man muss aber diese Verarbeitung vorher durchführen und dann alles übertragen.
