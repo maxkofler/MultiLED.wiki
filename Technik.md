@@ -24,7 +24,7 @@ Jedoch müsste man dafür einiges an Verarbeitung für Daten machen, denn jedes 
 2. Bei 1 HIGH, bei 0 schon LOW
 3. Bei 1 und 0 immer LOW
 
-Für mehr Informationen hier das [Datenblatt](https://www.digikey.com/en/datasheets/parallaxinc/parallax-inc-28085-ws2812b-rgb-led-datasheet).
+Für mehr Informationen hier ein Link zu einem [Datenblatt](https://www.digikey.com/en/datasheets/parallaxinc/parallax-inc-28085-ws2812b-rgb-led-datasheet).
 
 ### Ausführung
 Wenn man also nun immer den 2. Schritt für alle Streifen in einem Byte-Array zusammenfassen würde, könnte man dieses Problem lösen und somit mehrere Streifen gleichzeitig ansteuern. Man muss aber diese Verarbeitung vorher durchführen und dann alles übertragen. Der Stolperstein liegt im reset: Ist das signal eine zu lange Zeit auf 0V, so werden die Daten an die LED geschrieben und die übertragung fängt von Vorne an. Ausserdem ist das Timing sehr kurz gehalten - bei einem Mikrokontroller mit 16MhZ hat man pro Bit nur an die 30 Taktzyklen zur verfügung, wobei man dann die drei Zustände innerhalb dieser Zeit ziemlich präzise gezeitet auf den Port ausgeben muss. Es bleibt ja nicht nur dabei, man muss noch einige Berechnungen vornehmen und den "roten Faden" für die Werte darf das Programm auch nicht verlieren.
